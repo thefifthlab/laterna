@@ -1,0 +1,30 @@
+<odoo>
+    <record id="view_res_config_settings_product_barcode_lookup" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.product.barcode.lookup</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.view_res_config_settings"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('settings')]" position="inside">
+                <div class="app_settings_block" data-string="Barcode Lookup" string="Barcode Lookup" data-key="product_barcode_lookup">
+                    <h2>Product Barcode Lookup</h2>
+                    <div class="row mt16 o_settings_container">
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_right_pane">
+                                <label for="go_upc_api_key"/>
+                                <div class="text-muted">API key for GO-UPC (https://go-upc.com)</div>
+                                <field name="go_upc_api_key" password="True" placeholder="Paste your GO-UPC API key"/>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_right_pane">
+                                <label for="go_upc_timeout"/>
+                                <div class="text-muted">Timeout for API calls in seconds.</div>
+                                <field name="go_upc_timeout"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

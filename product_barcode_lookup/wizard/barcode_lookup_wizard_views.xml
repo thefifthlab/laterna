@@ -1,0 +1,43 @@
+<odoo>
+    <record id="view_barcode_lookup_wizard_form" model="ir.ui.view">
+        <field name="name">barcode.lookup.wizard.form</field>
+        <field name="model">barcode.lookup.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Barcode Lookup">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="barcode"/>
+                            <field name="state" readonly="1"/>
+                            <button name="action_fetch" type="object" string="Fetch" class="btn-primary" attrs="{'invisible': [('barcode','=',False)]}"/>
+                        </group>
+                        <group>
+                            <field name="product_template_id" readonly="1" attrs="{'invisible': [('product_template_id', '=', False)]}"/>
+                            <field name="create_new_product"/>
+                            <field name="product_category_id"/>
+                        </group>
+                    </group>
+                    <notebook attrs="{'invisible': [('state','!=','fetched')]}">
+                        <page string="Mapped Fields">
+                            <group>
+                                <field name="name"/>
+                                <field name="brand"/>
+                                <field name="category_name"/>
+                                <field name="price"/>
+                                <field name="image_url"/>
+                                <field name="description" colspan="4"/>
+                            </group>
+                        </page>
+                        <page string="Raw API Response">
+                            <field name="api_response" nolabel="1" readonly="1" class="oe_inline"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <footer>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    <button name="action_apply" string="Create/Update Product" type="object" class="btn-primary" attrs="{'invisible': [('state','!=','fetched')]}"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

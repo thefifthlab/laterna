@@ -1,0 +1,11 @@
+<odoo>
+    <menuitem id="menu_product_barcode_lookup_root" name="Barcode Lookup" parent="product.menu_catalog" sequence="99"/>
+    <act_window id="action_open_barcode_lookup_wizard"
+                name="Fetch by Barcode"
+                res_model="barcode.lookup.wizard"
+                view_mode="form"
+                target="new"/>
+    <menuitem id="menu_open_barcode_lookup_wizard" name="Fetch by Barcode"
+              parent="menu_product_barcode_lookup_root"
+              action="action_open_barcode_lookup_wizard"/>
+</odoo>
